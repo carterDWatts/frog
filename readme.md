@@ -11,7 +11,7 @@ The random delay is on purpose. A timer you can predict is a timer you wait out.
 ```
 $ frog "reply to the ORR thread"
 frog set (~43m): reply to the ORR thread
-  id 1780952753-1764 · clear with: frog done
+  clear with: frog done "reply to the ORR thread"
 
   ...later, if still pending...
   [notification] FROG: reply to the ORR thread
@@ -20,11 +20,11 @@ frog set (~43m): reply to the ORR thread
 ## Commands
 
 ```bash
-frog <thing>                # Add a frog
-frog <thing> -n <note>      # Add a frog with a note
+frog <name>                 # Add a frog
+frog <name> -n <note>       # Add a frog with a note
 frog list                   # List pending frogs with time left
 frog done                   # Clear the newest frog
-frog done <id>              # Clear a frog by id
+frog done <name>            # Clear a frog by name
 frog done all               # Clear every frog
 frog help                   # Show usage
 ```
