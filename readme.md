@@ -4,9 +4,7 @@ Drop a task you keep putting off. Get nagged until it's done.
 
 ## What it does
 
-Add a quick task, the kind that comes up mid-day and gets forgotten. A notification fires at a random time between 30 and 60 minutes later. If you haven't cleared it, it keeps nagging.
-
-The random delay is on purpose. A timer you can predict is a timer you wait out.
+Nags you to finish a quick task wether its easily forgotten or something you don't want to do. A notification fires at a random time between 30 and 60 minutes later. If you haven't cleared it, it keeps nagging every 10 minutes.
 
 ```
 $ frog "reply to the ORR thread"
@@ -25,6 +23,7 @@ frog <name> -n <note>       # Add a frog with a note
 frog list                   # List pending frogs with time left
 frog done                   # Clear the newest frog
 frog done <name>            # Clear a frog by name
+frog done <#>               # Clear a frog by its list number (checked before name)
 frog done all               # Clear every frog
 frog help                   # Show usage
 ```
@@ -60,7 +59,8 @@ frog done                  # Cleared it, no more nags
 ## Notes
 
 - Frogs stored in `~/.frog`
-- Notifications use macOS `osascript`, no dependencies
+- `frog done` checks for a list number before a name: an all-digit argument is matched against the list position first, and only if it's out of range is it tried as a name. So a frog named "2" is cleared by `frog done 2` only when there's no list entry #2.
 - The timer runs detached, so it survives closing the terminal
 - Override the nag window with `FROG_MIN` and `FROG_MAX` (minutes) before sourcing
+- Override the repeat gap with `FROG_REPEAT` (seconds, default 600)
 - macOS may ask for notification permission the first time a nag fires
